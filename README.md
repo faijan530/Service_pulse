@@ -38,6 +38,16 @@ npm test
 - Coverage and data-quality details, null-safe calculations, and loading,
   empty and error states.
 
+## Technology Stack
+
+- Frontend: React, Vite, Tailwind CSS, Recharts
+- Backend: Node.js, Express.js
+- Data Source: JSON dataset
+- Testing: Node.js built-in test runner
+- Architecture: Layered MVC with separate controller, service and repository layers
+
+A database was intentionally not introduced because the provided dataset is small, static and read-only.
+
 ## Architecture
 
 React and Express are intentionally kept in one deployable application. The
@@ -150,14 +160,61 @@ A range shorter than 14 days has no weekly comparison.
 On the full snapshot, the search service has the largest increase, from
 approximately 0.84% to 2.70%.
 
-## Checks
+## Key Findings
 
-The automated tests cover exact duplicates, conflicting identities, null/negative
-metrics, weighted error rates, actual-snapshot totals and coverage, filtering,
-validation, and HTTP API responses.
+After cleaning the provided dataset:
 
-## With more time
+- Services: 8
+- Recorded requests: 44,133,921
+- Weighted error rate: 0.38%
+- Recorded cost: $16,616.27
+- Available service-days: 238 out of 240
 
-I would add an ingestion validation and reconciliation workflow so ambiguous
-observations can be reviewed against the source and restored safely rather
-than quarantined indefinitely.
+The search service requires investigation because its weighted error rate increased from approximately 0.84% to 2.70% between the preceding and latest seven-day periods.
+
+## Testing and Verification
+
+Run the automated tests:
+
+```bash
+npm test
+```
+
+### Automated Test Results
+
+6 tests passed, covering:
+
+- Duplicate record handling
+- Conflicting record handling
+- Missing and invalid metric values
+- Weighted error rate calculations
+- Filtering and validation
+- HTTP API integration
+
+### UI Verification
+
+- Service filtering
+- Date range filtering
+- Service and region search
+- Chart metric switching
+- Automatic deterioration detection
+- Empty results
+- Desktop and mobile layouts
+
+The production build and browser smoke checks were also completed successfully.
+
+## How I Used Codex
+
+I used Codex to inspect the dataset, plan the application architecture, implement the frontend and backend, and verify functionality through automated and browser tests.
+
+I requested separate controller, service and repository layers while keeping the implementation focused on the assignment requirements without unnecessary infrastructure.
+
+## Known Limitations
+
+- The application uses a static dataset rather than real-time service monitoring.
+- The deterioration alert uses a fixed review threshold, not an official service-level agreement.
+- Conflicting records are excluded until their correct identity can be verified.
+
+## What I Would Change With More Time
+
+I would introduce a data ingestion and reconciliation workflow to validate incoming observations and resolve conflicting records before they affect dashboard metrics.
